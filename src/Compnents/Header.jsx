@@ -1,3 +1,4 @@
+
 import { useNavigate } from "react-router-dom";
 import { useState } from 'react';
 import { Link } from "react-router-dom";
@@ -20,14 +21,14 @@ function Header({ role, setRole }) {
       <nav className="mx-auto flex max-w-7xl items-center justify-between p-6 lg:px-8">
         {/* Logo */}
         <div className="flex lg:flex-1">
-          <a href="/" className="-m-1.5 p-1.5">
+          <Link to="/" className="-m-2.5 p-1.5">
             <span className="sr-only">Your Company</span>
             <img
               alt="Company Logo"
-              src="https://i.pinimg.com/1200x/a0/e3/39/a0e339a68d74573066ac96f28c0f3600.jpg"
-              className="h-8 w-auto"
+              src="https://i.pinimg.com/736x/d8/a9/28/d8a9285cadb1b7fd8ec0e6ab35b43ebc.jpg"
+              className="h-8 w-object-contain"
             />
-          </a>
+          </Link>
         </div>
 
         {/* Mobile menu button */}
@@ -46,9 +47,9 @@ function Header({ role, setRole }) {
 
         {/* Desktop Navigation */}
         <div className="hidden lg:flex lg:gap-x-12">
-          <a href="/" className="text-sm font-semibold leading-6 text-white hover:text-gray-300">
+          <Link to="/" className="text-sm font-semibold leading-6 text-white hover:text-gray-300">
             Home
-          </a>
+          </Link>
           
           <Link to="/products" className="text-sm font-semibold leading-6 text-white hover:text-gray-300" >Products</Link>
           <Link to="/features" className="text-sm font-semibold leading-6 text-white hover:text-gray-300">
@@ -194,62 +195,62 @@ function Header({ role, setRole }) {
             <div className="mt-6 flow-root">
               <div className="-my-6 divide-y divide-white/10">
                 <div className="space-y-2 py-6">
-                  <a href="/" className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-white hover:bg-white/5">
+                  <Link to="/" className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-white hover:bg-white/5">
                     Home
-                  </a>
-                  <a href="/products" className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-white hover:bg-white/5">
+                  </Link>
+                  <Link to="/products" className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-white hover:bg-white/5">
                     Products
-                  </a>
-                  <a href="/features" className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-white hover:bg-white/5">
+                  </Link>
+                  <Link to="/features" className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-white hover:bg-white/5">
                     Features
-                  </a>
-                  <a href="/marketPlace" className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-white hover:bg-white/5">
+                  </Link>
+                  <Link to="/marketPlace" className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-white hover:bg-white/5">
                     Marketplace
-                  </a>
-                  <a href="/aboutCompany" className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-white hover:bg-white/5">
+                  </Link>
+                  <Link to="/aboutCompany" className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-white hover:bg-white/5">
                     Company
-                  </a>
+                  </Link>
 
                   {/* Mobile: Show Cart and Orders for logged-in users */}
                   {role && (
                     <>
-                      <a href="/cart" className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-white hover:bg-white/5">
+                      <Link to="/cart" className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-white hover:bg-white/5">
                         🛒 Cart
-                      </a>
-                      <a href="/my-orders" className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-white hover:bg-white/5">
+                      </Link>
+                      <Link to="/my-orders" className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-white hover:bg-white/5">
                         📦 My Orders
-                      </a>
+                      </Link>
                     </>
                   )}
 
                   {/* Mobile: Show "Sell Product" for seller role */}
                   {role === 'seller' && (
-                    <a href="/sell" className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-white hover:bg-white/5">
+                    <Link to="/sell" className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-white hover:bg-white/5">
                       Sell Product
-                    </a>
+                    </Link>
                   )}
 
                   {/* Mobile: Show admin-specific options for admin role */}
                   {role === 'admin' && (
                     <>
-                      <a href="/sell" className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-white hover:bg-white/5">
+                      <Link to="/sell" className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-white hover:bg-white/5">
                         Sell Product
-                      </a>
-                      <a href="/admin" className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-white hover:bg-white/5">
+                      </Link>
+                      <Link to="/admin" className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-white hover:bg-white/5">
                         Admin Dashboard
-                      </a>
+                      </Link>
                     </>
                   )}
                 </div>
                 <div className="py-6">
                   {!role ? (
                     <>
-                      <a href="/login" className="-mx-3 block rounded-lg px-3 py-2.5 text-base font-semibold leading-7 text-white hover:bg-white/5">
+                      <Link to="/login" className="-mx-3 block rounded-lg px-3 py-2.5 text-base font-semibold leading-7 text-white hover:bg-white/5">
                         Log in
-                      </a>
-                      <a href="/register" className="-mx-3 block rounded-lg px-3 py-2.5 text-base font-semibold leading-7 text-white hover:bg-white/5">
+                      </Link>
+                      <Link to="/register" className="-mx-3 block rounded-lg px-3 py-2.5 text-base font-semibold leading-7 text-white hover:bg-white/5">
                         Register
-                      </a>
+                      </Link>
                     </>
                   ) : (
                     <button
