@@ -1,6 +1,6 @@
-
 import { useNavigate } from "react-router-dom";
 import { useState } from 'react';
+import { Link } from "react-router-dom";
 
 function Header({ role, setRole }) {
    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -24,7 +24,7 @@ function Header({ role, setRole }) {
             <span className="sr-only">Your Company</span>
             <img
               alt="Company Logo"
-              src="/src/assets/company.png"
+              src="https://i.pinimg.com/1200x/a0/e3/39/a0e339a68d74573066ac96f28c0f3600.jpg"
               className="h-8 w-auto"
             />
           </a>
@@ -49,35 +49,34 @@ function Header({ role, setRole }) {
           <a href="/" className="text-sm font-semibold leading-6 text-white hover:text-gray-300">
             Home
           </a>
-          <a href="/products" className="text-sm font-semibold leading-6 text-white hover:text-gray-300">
-            Products
-          </a>
-          <a href="/features" className="text-sm font-semibold leading-6 text-white hover:text-gray-300">
+          
+          <Link to="/products" className="text-sm font-semibold leading-6 text-white hover:text-gray-300" >Products</Link>
+          <Link to="/features" className="text-sm font-semibold leading-6 text-white hover:text-gray-300">
             Features
-          </a>
-          <a href="/marketPlace" className="text-sm font-semibold leading-6 text-white hover:text-gray-300">
+          </Link>
+          <Link to="/marketPlace" className="text-sm font-semibold leading-6 text-white hover:text-gray-300">
             Marketplace
-          </a>
-          <a href="/aboutCompany" className="text-sm font-semibold leading-6 text-white hover:text-gray-300">
+          </Link>
+          <Link to="/aboutCompany" className="text-sm font-semibold leading-6 text-white hover:text-gray-300">
             Company
-          </a>
+          </Link>
 
           {/* Show "Sell Product" for seller role */}
           {role === 'seller' && (
-            <a href="/sell" className="text-sm font-semibold leading-6 text-white hover:text-gray-300">
+            <Link to="/sell" className="text-sm font-semibold leading-6 text-white hover:text-gray-300">
               Sell Product
-            </a>
+            </Link>
           )}
 
           {/* Show admin-specific options for admin role */}
           {role === 'admin' && (
             <>
-              <a href="/sell" className="text-sm font-semibold leading-6 text-white hover:text-gray-300">
+              <Link to="/sell" className="text-sm font-semibold leading-6 text-white hover:text-gray-300">
                 Sell Product
-              </a>
-              <a href="/admin" className="text-sm font-semibold leading-6 text-white hover:text-gray-300">
+              </Link>
+              <Link to="/admin" className="text-sm font-semibold leading-6 text-white hover:text-gray-300">
                 Admin Dashboard
-              </a>
+              </Link>
             </>
           )}
         </div>
@@ -86,12 +85,12 @@ function Header({ role, setRole }) {
         <div className="hidden lg:flex lg:flex-1 lg:justify-end lg:gap-x-6 lg:items-center">
           {!role ? (
             <>
-              <a href="/login" className="text-sm font-semibold leading-6 text-white hover:text-gray-300">
+              <Link to="/login" className="text-sm font-semibold leading-6 text-white hover:text-gray-300">
                 Log in
-              </a>
-              <a href="/register" className="text-sm font-semibold leading-6 text-white hover:text-gray-300">
+              </Link>
+              <Link to="/register" className="text-sm font-semibold leading-6 text-white hover:text-gray-300">
                 Register <span aria-hidden="true">&rarr;</span>
-              </a>
+              </Link>
             </>
           ) : (
             <div className="relative">
