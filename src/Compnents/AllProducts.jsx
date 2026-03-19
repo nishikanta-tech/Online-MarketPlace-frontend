@@ -365,7 +365,7 @@ function AllProducts() {
                       alt={product.productName}
                       src={
                         product.image 
-                          ? `http://localhost:3000/${product.image}` 
+                          ? `https://online-marketplace-yqlm.onrender.com/${product.image}` 
                           : 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'
                       }
                       className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
